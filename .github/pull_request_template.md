@@ -12,8 +12,7 @@
 
 ## Conferência
 
-- [ ] Li o `AGENTS.md` do repositório e segui as regras dele
-- [ ] Os testes e as verificações do repositório passaram
-- [ ] Não entrou segredo, dado pessoal, arquivo de estado nem arquivo grande
-- [ ] A documentação afetada foi atualizada
-- [ ] Branch no padrão `tipo/tema` e título no formato `tipo(escopo): resumo`
+- [ ] Segui as instruções disponíveis no projeto.
+- [ ] Informei os testes realizados, os resultados e o que não foi possível verificar.
+- [ ] Não incluí credenciais, dados pessoais, estado local nem material privado indevido.
+- [ ] Atualizei a documentação afetada, se aplicável.

@@ -1,14 +1,20 @@
-# Contratos compartilhados da NEX7
+# Recursos compartilhados da NEX7
 
-Este repositório é público: contém somente ferramentas e instruções genéricas. Nunca contém definições reais,
-nomes de titulares, conteúdo de repositórios privados ou credenciais.
+Este repositório público reúne o [perfil da organização](profile/README.md), o [guia de contribuição](CONTRIBUTING.md),
+a [política de segurança](SECURITY.md) e os modelos de [issues](.github/ISSUE_TEMPLATE) e
+[pull requests](.github/pull_request_template.md). Os projetos podem definir instruções próprias.
 
-## CI de módulo
+Publique aqui somente orientações genéricas e exemplos sintéticos. Não inclua nomes de titulares,
+conteúdo de repositórios privados, configurações locais ou credenciais.
 
-`.github/workflows/modulo.yml` é um workflow reutilizável com `workflow_call`, sem inputs obrigatórios.
-A casa recebe o modelo em `modelos/ci.yml`, fixado por SHA completo, e `.github/CODEOWNERS` com
-`* @nex7-com/donos`. O workflow opera com `permissions: contents: read`, sem secrets herdados,
-sem consultar a estação nem outro repositório privado. Não use `pull_request_target` no chamador.
+## Verificações reutilizáveis
+
+O [workflow de módulo](.github/workflows/modulo.yml) é opcional. Ele não ativa CI nos outros projetos
+nem define as regras de proteção da `main`. Para projetos que usam esse formato de módulo, o
+[modelo de chamada](modelos/ci.yml) fixa a referência por SHA completo.
+
+A chamada usa `workflow_call`, sem parâmetros obrigatórios, com `permissions: contents: read`,
+sem herdar segredos nem consultar a estação ou outro repositório privado. Não use `pull_request_target`.
 
 O checkout do chamador não persiste credenciais e inclui todo o histórico (`fetch-depth: 0`) para o gitleaks
 e para consultar a base do PR. As ferramentas públicas são obtidas de um commit imutável deste repositório,
@@ -36,11 +42,8 @@ Em `pull_request`, o workflow passa `--base` com o SHA da base: se houver propos
 Isso preserva o CAS; a mensagem de recusa é “proposta deve manter o índice-base”.
 Sem propostas, um índice novo válido é aceito: é a reexportação depois de aplicar o merge.
 
-Não compara com o banco da estação. Depois do merge, o rito `plataforma modulos aplicar <casa>` verifica o CAS
-contra o banco, recusa o lote inteiro em caso de conflito e reexporta. A conferência online
-`plataforma modulos exportar <casa> --conferir` é para o espelho já sincronizado, não para invalidar propostas
-intencionais do PR. A CI offline não comprova a atualidade do banco nem resolve conflitos.
-Não executa código da casa, testes de linguagem ou migrações.
+A validação é offline. Ela não compara o conteúdo com uma base operacional, não resolve conflitos
+e não substitui os testes do projeto. O verificador não executa o código do módulo nem faz migrações.
 
 ## Desenvolvimento
 

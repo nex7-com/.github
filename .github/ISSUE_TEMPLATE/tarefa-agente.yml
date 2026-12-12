@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Escreva para quem não conhece o contexto: o agente vai trabalhar só com o que estiver aqui e no `AGENTS.md` do repositório.
+        Descreva a tarefa para quem não conhece o projeto. Use exemplos sintéticos, sem credenciais ou dados pessoais.
   - type: textarea
     id: objetivo
     attributes:
