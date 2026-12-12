@@ -1,18 +1,23 @@
 # Como contribuir
 
-Vale para todos os repositórios da organização que não tenham o próprio `CONTRIBUTING.md`, para pessoas e para
-agentes de IA.
+Este guia vale quando o projeto não tem um `CONTRIBUTING.md` próprio. As regras de acesso
+e revisão do repositório de destino prevalecem.
 
-1. Antes de mudar qualquer coisa, leia o `AGENTS.md` do repositório: ele diz como compilar, testar e o que nunca
-   fazer.
-2. Trabalhe numa branch curta a partir da `main` atualizada: `feat/<tema>`, `fix/<tema>` ou `docs/<tema>`.
-3. Escreva os commits no formato `tipo(escopo): resumo`, com `tipo` entre `feat`, `fix`, `docs`, `refactor`, `test`
-   e `chore`.
-4. Rode os testes e as verificações do repositório antes de abrir o PR.
-5. Abra o PR para `main` preenchendo o modelo. O merge é por squash, depois da revisão que o repositório exige.
+1. Leia o README e, se houver, o `AGENTS.md` do projeto. Identifique a mudança esperada e como testá-la.
+2. Parta da `main` atualizada. Faça uma mudança por vez e rode as verificações locais do projeto.
+3. Use uma mensagem de commit que descreva o resultado, por exemplo `fix(busca): preservar o filtro ao voltar`.
 
-Nunca entram no repositório: segredos (tokens, senhas, chaves), dados pessoais, arquivos de estado e arquivos grandes.
-O GitHub recusa parte disso no push; o resto é barrado na revisão.
+## Como entregar
 
-Tarefa nova entra pelo formulário **Tarefa para agente** das issues, em que objetivo, critério de aceite e forma de
-testar são obrigatórios.
+- **Com revisão obrigatória:** use uma branch curta, como `fix/filtro`, e abra um pull request.
+  Explique o motivo, o que mudou e como verificou. Aguarde as aprovações e os checks exigidos.
+- **Com envio direto autorizado:** depois dos testes locais, envie à `main` sem reescrever o histórico.
+  Se houver conflito ou dúvida sobre a autorização, use um pull request.
+
+## Como abrir uma tarefa
+
+Informe o objetivo, o critério de aceite e como reproduzir ou testar. Em repositórios públicos,
+use apenas exemplos sintéticos. Não inclua credenciais, dados pessoais, arquivos de estado nem
+conteúdo privado em commits, issues, comentários ou capturas de tela.
+
+Para problemas de segurança, siga a [política de comunicação privada](SECURITY.md).
